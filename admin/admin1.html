@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SPJV - Admin Panel</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+    <!-- Login Overlay -->
+    <div class="login-overlay" id="loginOverlay">
+        <div class="login-box">
+            <div class="login-header">
+                <i class="fas fa-graduation-cap"></i>
+                <h2>SPJV Admin Panel</h2>
+                <p>Sutarpara Jatiya Vidyalaya</p>
+            </div>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="loginUsername"><i class="fas fa-user"></i> Username</label>
+                    <input type="text" id="loginUsername" class="form-control" placeholder="Enter username" required>
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword"><i class="fas fa-lock"></i> Password</label>
+                    <input type="password" id="loginPassword" class="form-control" placeholder="Enter password" required>
+                </div>
+                <div class="login-error" id="loginError">Invalid credentials. Please try again.</div>
+                <button type="submit" class="btn-login">
+                    <i class="fas fa-sign-in-alt"></i> Login
+                </button>
+                <p class="login-hint">Default: admin / spjv2024</p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Admin Container -->
+    <div class="admin-container" id="adminContainer" style="display: none;">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-brand">
+                <i class="fas fa-graduation-cap"></i>
+                <div>
+                    <h3>SPJV</h3>
+                    <span>Admin Panel</span>
+                </div>
+            </div>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li class="nav-item active" data-section="dashboard">
+                        <a href="#"><i class="fas fa-th-large"></i> <span>Dashboard</span></a>
+                    </li>
+                    <li class="nav-item" data-section="students">
+                        <a href="#"><i class="fas fa-user-graduate"></i> <span>Our Pride (Students)</span></a>
+                    </li>
+                    <li class="nav-item" data-section="teachers">
+                        <a href="#"><i class="fas fa-chalkboard-teacher"></i> <span>Teachers & Staff</span></a>
+                    </li>
+                    <li class="nav-item" data-section="events">
+                        <a href="#"><i class="fas fa-calendar-alt"></i> <span>Events & News</span></a>
+                    </li>
+                    <li class="nav-item" data-section="gallery">
+                        <a href="#"><i class="fas fa-images"></i> <span>Gallery</span></a>
+                    </li>
+                    <li class="nav-item" data-section="achievements">
+                        <a href="#"><i class="fas fa-trophy"></i> <span>Achievements</span></a>
+                    </li>
+                    <li class="nav-item" data-section="messages">
+                        <a href="#"><i class="fas fa-envelope"></i> <span>Messages</span></a>
+                    </li>
+                    <li class="nav-item" data-section="settings">
+                        <a href="#"><i class="fas fa-cog"></i> <span>Settings</span></a>
+                    </li>
+                </ul>
+            </nav>
+            <div class="sidebar-footer">
+                <a href="index.html" target="_blank" class="view-site-btn">
+                    <i class="fas fa-external-link-alt"></i> View Website
+                </a>
+                <button class="logout-btn" id="logoutBtn">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+        </aside>
+
+        <!-- Mobile Toggle -->
+        <button class="sidebar-toggle" id="sidebarToggle">
+            <i class="fas fa-bars"></i>
+        </button>
+
+        <!-- Main Content -->
+        <main class="main-content" id="mainContent">
+            <!-- Top Bar -->
+            <header class="topbar">
+                <div class="topbar-left">
+                    <h2 id="sectionTitle">Dashboard</h2>
+                </div>
+                <div class="topbar-right">
+                    <div class="topbar-date" id="currentDate"></div>
+                    <div class="topbar-admin">
+                        <i class="fas fa-user-shield"></i>
+                        <span id="adminName">Admin</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dashboard Section -->
+            <section class="content-section active" id="dashboardSection">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: #e8f5e9; color: #2e7d32;">
+                            <i class="fas fa-user-graduate"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="statStudents">0</h3>
+                            <p>Students (Our Pride)</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: #e3f2fd; color: #1565c0;">
+                            <i class="fas fa-chalkboard-teacher"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="statTeachers">0</h3>
+                            <p>Teachers & Staff</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: #fff3e0; color: #e65100;">
+                            <i class="fas fa-calendar-alt"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="statEvents">0</h3>
+                            <p>Events & News</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: #fce4ec; color: #c62828;">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="statMessages">0</h3>
+                            <p>Contact Messages</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: #f3e5f5; color: #6a1b9a;">
+                            <i class="fas fa-trophy"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="statAchievements">0</h3>
+                            <p>Achievements</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: #e0f7fa; color: #00838f;">
+                            <i class="fas fa-images"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="statGallery">0</h3>
+                            <p>Gallery Items</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-grid">
+                    <div class="dashboard-card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-envelope"></i> Recent Messages</h3>
+                            <a href="#" class="view-all" data-navigate="messages">View All</a>
+                        </div>
+                        <div class="recent-list" id="recentMessages">
+                            <p class="no-data">No messages yet.</p>
+                        </div>
+                    </div>
+                    <div class="dashboard-card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-calendar-alt"></i> Upcoming Events</h3>
+                            <a href="#" class="view-all" data-navigate="events">View All</a>
+                        </div>
+                        <div class="recent-list" id="recentEvents">
+                            <p class="no-data">No events yet.</p>
+                        </div>
+                    </div>
+                    <div class="dashboard-card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-clock"></i> Quick Actions</h3>
+                        </div>
+                        <div class="quick-actions">
+                            <button class="quick-action-btn" data-navigate="students">
+                                <i class="fas fa-plus-circle"></i> Add Student
+                            </button>
+                            <button class="quick-action-btn" data-navigate="teachers">
+                                <i class="fas fa-plus-circle"></i> Add Teacher
+                            </button>
+                            <button class="quick-action-btn" data-navigate="events">
+                                <i class="fas fa-plus-circle"></i> Add Event
+                            </button>
+                            <button class="quick-action-btn" data-navigate="settings">
+                                <i class="fas fa-cog"></i> Update Settings
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Students Section -->
+            <section class="content-section" id="studentsSection">
+                <div class="section-header">
+                    <h3>Manage Students (Our Pride)</h3>
+                    <button class="btn-add" data-open-modal="studentModal">
+                        <i class="fas fa-plus"></i> Add Student
+                    </button>
+                </div>
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Image</th>
+                                <th>Name</th>
+                                <th>Class/Year</th>
+                                <th>Description</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="studentsTableBody">
+                            <tr><td colspan="5" class="no-data">No students found.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Teachers Section -->
+            <section class="content-section" id="teachersSection">
+                <div class="section-header">
+                    <h3>Manage Teachers & Staff</h3>
+                    <button class="btn-add" data-open-modal="teacherModal">
+                        <i class="fas fa-plus"></i> Add Teacher
+                    </button>
+                </div>
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Image</th>
+                                <th>Name</th>
+                                <th>Designation</th>
+                                <th>Qualification</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="teachersTableBody">
+                            <tr><td colspan="5" class="no-data">No teachers found.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Events & News Section -->
+            <section class="content-section" id="eventsSection">
+                <div class="section-header">
+                    <h3>Manage Events & News</h3>
+                    <button class="btn-add" data-open-modal="eventModal">
+                        <i class="fas fa-plus"></i> Add Event/News
+                    </button>
+                </div>
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Image</th>
+                                <th>Title</th>
+                                <th>Type</th>
+                                <th>Date</th>
+                                <th>Description</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="eventsTableBody">
+                            <tr><td colspan="6" class="no-data">No events found.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Gallery Section -->
+            <section class="content-section" id="gallerySection">
+                <div class="section-header">
+                    <h3>Manage Gallery</h3>
+                    <button class="btn-add" data-open-modal="galleryModal">
+                        <i class="fas fa-plus"></i> Add Gallery Item
+                    </button>
+                </div>
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Image</th>
+                                <th>Title</th>
+                                <th>Category</th>
+                                <th>Description</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="galleryTableBody">
+                            <tr><td colspan="5" class="no-data">No gallery items found.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Achievements Section -->
+            <section class="content-section" id="achievementsSection">
+                <div class="section-header">
+                    <h3>Manage Achievements</h3>
+                    <button class="btn-add" data-open-modal="achievementModal">
+                        <i class="fas fa-plus"></i> Add Achievement
+                    </button>
+                </div>
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Icon</th>
+                                <th>Count/Value</th>
+                                <th>Label</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="achievementsTableBody">
+                            <tr><td colspan="4" class="no-data">No achievements found.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Messages Section -->
+            <section class="content-section" id="messagesSection">
+                <div class="section-header">
+                    <h3>Contact Messages</h3>
+                    <div class="section-actions">
+                        <button class="btn-secondary" id="markAllRead">
+                            <i class="fas fa-check-double"></i> Mark All Read
+                        </button>
+                        <button class="btn-danger" id="clearAllMessages">
+                            <i class="fas fa-trash"></i> Clear All
+                        </button>
+                    </div>
+                </div>
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Status</th>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Subject</th>
+                                <th>Message</th>
+                                <th>Date</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="messagesTableBody">
+                            <tr><td colspan="7" class="no-data">No messages yet.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Settings Section -->
+            <section class="content-section" id="settingsSection">
+                <div class="section-header">
+                    <h3>Website Settings</h3>
+                </div>
+                <div class="settings-form">
+                    <div class="settings-card">
+                        <h4><i class="fas fa-school"></i> School Information</h4>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>School Name</label>
+                                <input type="text" id="setSchoolName" class="form-control">
+                            </div>
+                            <div class="form-group">
+                                <label>Address</label>
+                                <input type="text" id="setAddress" class="form-control">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Phone</label>
+                                <input type="text" id="setPhone" class="form-control">
+                            </div>
+                            <div class="form-group">
+                                <label>Email</label>
+                                <input type="email" id="setEmail" class="form-control">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Office Hours</label>
+                            <input type="text" id="setOfficeHours" class="form-control">
+                        </div>
+                    </div>
+
+                    <div class="settings-card">
+                        <h4><i class="fas fa-bullhorn"></i> Admission Banner</h4>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Admission Status</label>
+                                <select id="setAdmissionOpen" class="form-control">
+                                    <option value="true">Open</option>
+                                    <option value="false">Closed</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Admission Text</label>
+                                <input type="text" id="setAdmissionText" class="form-control">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="settings-card">
+                        <h4><i class="fas fa-share-alt"></i> Social Links</h4>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Facebook URL</label>
+                                <input type="url" id="setFacebook" class="form-control">
+                            </div>
+                            <div class="form-group">
+                                <label>Twitter URL</label>
+                                <input type="url" id="setTwitter" class="form-control">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Instagram URL</label>
+                                <input type="url" id="setInstagram" class="form-control">
+                            </div>
+                            <div class="form-group">
+                                <label>LinkedIn URL</label>
+                                <input type="url" id="setLinkedin" class="form-control">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="settings-card">
+                        <h4><i class="fas fa-lock"></i> Admin Credentials</h4>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>New Username</label>
+                                <input type="text" id="setAdminUser" class="form-control" placeholder="Leave blank to keep current">
+                            </div>
+                            <div class="form-group">
+                                <label>New Password</label>
+                                <input type="password" id="setAdminPass" class="form-control" placeholder="Leave blank to keep current">
+                            </div>
+                        </div>
+                    </div>
+
+                    <button class="btn-save-settings" id="saveSettings">
+                        <i class="fas fa-save"></i> Save All Settings
+                    </button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modal Overlay -->
+    <div class="modal-overlay" id="modalOverlay">
+        <!-- Student Modal -->
+        <div class="modal" id="studentModal">
+            <div class="modal-header">
+                <h3 id="studentModalTitle">Add Student</h3>
+                <button class="modal-close" data-close-modal>&times;</button>
+            </div>
+            <form id="studentForm">
+                <input type="hidden" id="studentId">
+                <div class="form-group">
+                    <label>Student Name *</label>
+                    <input type="text" id="studentName" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label>Class/Year *</label>
+                    <input type="text" id="studentYear" class="form-control" placeholder="e.g., HSLC 2025" required>
+                </div>
+                <div class="form-group">
+                    <label>Description</label>
+                    <input type="text" id="studentDesc" class="form-control" placeholder="e.g., First Division Holder">
+                </div>
+                <div class="form-group">
+                    <label>Image</label>
+                    <div class="image-input-group">
+                        <input type="file" id="studentImageFile" class="form-control" accept="image/*">
+                        <span class="or-divider">OR</span>
+                        <input type="url" id="studentImageUrl" class="form-control" placeholder="Image URL">
+                    </div>
+                    <div class="image-preview" id="studentImagePreview"></div>
+                </div>
+                <button type="submit" class="btn-save">Save Student</button>
+            </form>
+        </div>
+
+        <!-- Teacher Modal -->
+        <div class="modal" id="teacherModal">
+            <div class="modal-header">
+                <h3 id="teacherModalTitle">Add Teacher</h3>
+                <button class="modal-close" data-close-modal>&times;</button>
+            </div>
+            <form id="teacherForm">
+                <input type="hidden" id="teacherId">
+                <div class="form-group">
+                    <label>Teacher Name *</label>
+                    <input type="text" id="teacherName" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label>Designation *</label>
+                    <input type="text" id="teacherDesignation" class="form-control" placeholder="e.g., Head Master, Assistant Teacher" required>
+                </div>
+                <div class="form-group">
+                    <label>Qualification</label>
+                    <input type="text" id="teacherQualification" class="form-control" placeholder="e.g., B.A, B.Sc, M.A">
+                </div>
+                <div class="form-group">
+                    <label>Image</label>
+                    <div class="image-input-group">
+                        <input type="file" id="teacherImageFile" class="form-control" accept="image/*">
+                        <span class="or-divider">OR</span>
+                        <input type="url" id="teacherImageUrl" class="form-control" placeholder="Image URL">
+                    </div>
+                    <div class="image-preview" id="teacherImagePreview"></div>
+                </div>
+                <button type="submit" class="btn-save">Save Teacher</button>
+            </form>
+        </div>
+
+        <!-- Event Modal -->
+        <div class="modal" id="eventModal">
+            <div class="modal-header">
+                <h3 id="eventModalTitle">Add Event/News</h3>
+                <button class="modal-close" data-close-modal>&times;</button>
+            </div>
+            <form id="eventForm">
+                <input type="hidden" id="eventId">
+                <div class="form-group">
+                    <label>Type *</label>
+                    <select id="eventType" class="form-control" required>
+                        <option value="event">Event</option>
+                        <option value="news">News</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Title *</label>
+                    <input type="text" id="eventTitle" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label>Date</label>
+                    <input type="text" id="eventDate" class="form-control" placeholder="e.g., 15th August, 2025">
+                </div>
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea id="eventDesc" class="form-control" rows="3"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Image</label>
+                    <div class="image-input-group">
+                        <input type="file" id="eventImageFile" class="form-control" accept="image/*">
+                        <span class="or-divider">OR</span>
+                        <input type="url" id="eventImageUrl" class="form-control" placeholder="Image URL">
+                    </div>
+                    <div class="image-preview" id="eventImagePreview"></div>
+                </div>
+                <button type="submit" class="btn-save">Save Event/News</button>
+            </form>
+        </div>
+
+        <!-- Gallery Modal -->
+        <div class="modal" id="galleryModal">
+            <div class="modal-header">
+                <h3 id="galleryModalTitle">Add Gallery Item</h3>
+                <button class="modal-close" data-close-modal>&times;</button>
+            </div>
+            <form id="galleryForm">
+                <input type="hidden" id="galleryId">
+                <div class="form-group">
+                    <label>Title *</label>
+                    <input type="text" id="galleryTitle" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label>Category</label>
+                    <input type="text" id="galleryCategory" class="form-control" placeholder="e.g., School Event, Assembly">
+                </div>
+                <div class="form-group">
+                    <label>Description</label>
+                    <input type="text" id="galleryDesc" class="form-control">
+                </div>
+                <div class="form-group">
+                    <label>Image</label>
+                    <div class="image-input-group">
+                        <input type="file" id="galleryImageFile" class="form-control" accept="image/*">
+                        <span class="or-divider">OR</span>
+                        <input type="url" id="galleryImageUrl" class="form-control" placeholder="Image URL">
+                    </div>
+                    <div class="image-preview" id="galleryImagePreview"></div>
+                </div>
+                <button type="submit" class="btn-save">Save Gallery Item</button>
+            </form>
+        </div>
+
+        <!-- Achievement Modal -->
+        <div class="modal" id="achievementModal">
+            <div class="modal-header">
+                <h3 id="achievementModalTitle">Add Achievement</h3>
+                <button class="modal-close" data-close-modal>&times;</button>
+            </div>
+            <form id="achievementForm">
+                <input type="hidden" id="achievementId">
+                <div class="form-group">
+                    <label>Icon Class *</label>
+                    <select id="achievementIcon" class="form-control" required>
+                        <option value="fas fa-trophy">🏆 Trophy</option>
+                        <option value="fas fa-user-graduate">🎓 Graduate</option>
+                        <option value="fas fa-university">🏛 University</option>
+                        <option value="fas fa-medal">🥇 Medal</option>
+                        <option value="fas fa-music">🎵 Music</option>
+                        <option value="fas fa-star">⭐ Star</option>
+                        <option value="fas fa-award">🏅 Award</option>
+                        <option value="fas fa-certificate">📜 Certificate</option>
+                        <option value="fas fa-flask">🧪 Science</option>
+                        <option value="fas fa-futbol">⚽ Sports</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Count/Value *</label>
+                    <input type="text" id="achievementCount" class="form-control" placeholder="e.g., 24, 98%" required>
+                </div>
+                <div class="form-group">
+                    <label>Label *</label>
+                    <input type="text" id="achievementLabel" class="form-control" placeholder="e.g., First division in HSLC" required>
+                </div>
+                <button type="submit" class="btn-save">Save Achievement</button>
+            </form>
+        </div>
+
+        <!-- Delete Confirmation Modal -->
+        <div class="modal modal-sm" id="deleteModal">
+            <div class="modal-header">
+                <h3>Confirm Delete</h3>
+                <button class="modal-close" data-close-modal>&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>Are you sure you want to delete <strong id="deleteItemName"></strong>?</p>
+                <p class="text-danger">This action cannot be undone.</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" data-close-modal>Cancel</button>
+                <button class="btn-danger" id="confirmDeleteBtn">Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Hidden file input for image handling -->
+    <input type="file" id="hiddenFileInput" accept="image/*" style="display: none;">
+
+    <script src="admin.js"></script>
+</body>
+</html>
